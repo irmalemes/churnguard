@@ -1,0 +1,82 @@
+services:
+
+  api:
+    build: .
+    image: churnguard:local
+
+    command:
+      - python
+      - -m
+      - uvicorn
+      - api.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  dashboard:
+    build: .
+    image: churnguard:local
+
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      CHURNGUARD_API_URL: http://api:8000
+
+    volumes:
+      - ./reports:/app/reports:ro
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+  trainer:
+    build: .
+    image: churnguard:local
+
+    profiles:
+      - tools
+
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+
+    command:
+      - sh
+      - -c
+      - >
+        python -m src.download_data &&
+        python -m src.data_cleaning &&
+        python -m src.train &&
+        python -m src.tune &&
+        python -m src.evaluate &&
+        python -m src.explain

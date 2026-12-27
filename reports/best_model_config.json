@@ -1,0 +1,17 @@
+{
+    "model_name": "XGBoost",
+    "selection_metric": "average_precision",
+    "cv_score": 0.6707881317499002,
+    "best_parameters": {
+        "classifier__subsample": 0.7,
+        "classifier__reg_lambda": 5.0,
+        "classifier__reg_alpha": 0,
+        "classifier__n_estimators": 500,
+        "classifier__min_child_weight": 5,
+        "classifier__max_depth": 2,
+        "classifier__learning_rate": 0.03,
+        "classifier__colsample_bytree": 1.0
+    },
+    "training_samples": 5634,
+    "random_state": 42
+}

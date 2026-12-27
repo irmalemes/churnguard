@@ -1,0 +1,35 @@
+{
+    "selected_threshold": 0.14892050623893738,
+    "threshold_selection_metric": "f2_score",
+    "test_samples": 1409,
+    "default_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.8097941802696949,
+        "precision": 0.6790540540540541,
+        "recall": 0.5374331550802139,
+        "f1_score": 0.6,
+        "f2_score": 0.5608258928571429,
+        "roc_auc": 0.8487121857965847,
+        "average_precision": 0.6668222810027022,
+        "brier_score": 0.13433615863323212,
+        "true_negatives": 940,
+        "false_positives": 95,
+        "false_negatives": 173,
+        "true_positives": 201
+    },
+    "optimized_threshold": {
+        "threshold": 0.14892050623893738,
+        "accuracy": 0.6820440028388929,
+        "precision": 0.45,
+        "recall": 0.8903743315508021,
+        "f1_score": 0.5978456014362658,
+        "f2_score": 0.7446332737030411,
+        "roc_auc": 0.8487121857965847,
+        "average_precision": 0.6668222810027022,
+        "brier_score": 0.13433615863323212,
+        "true_negatives": 628,
+        "false_positives": 407,
+        "false_negatives": 41,
+        "true_positives": 333
+    }
+}

@@ -1,0 +1,11 @@
+Feature,Value,SHAP_Contribution,Absolute_Impact,Direction
+tenure,1,1.1581278,1.1581278,Increases churn risk
+Contract,Month-to-month,0.5014995,0.5014995,Increases churn risk
+InternetService,Fiber optic,0.31183505,0.31183505,Increases churn risk
+MonthlyCharges,94.0,0.23111245,0.23111245,Increases churn risk
+OnlineSecurity,No,0.19284755,0.19284755,Increases churn risk
+TotalCharges,94.0,0.19222505,0.19222505,Increases churn risk
+PaymentMethod,Electronic check,0.18856736,0.18856736,Increases churn risk
+TechSupport,No,0.17203005,0.17203005,Increases churn risk
+MultipleLines,Yes,0.15183268,0.15183268,Increases churn risk
+PaperlessBilling,Yes,0.1237466,0.1237466,Increases churn risk

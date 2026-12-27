@@ -1,0 +1,3 @@
+Model,Average_Precision,Average_Precision_STD,Best_Parameters
+XGBoost,0.6707881317499002,0.020153520095358913,"{""classifier__subsample"": 0.7, ""classifier__reg_lambda"": 5.0, ""classifier__reg_alpha"": 0, ""classifier__n_estimators"": 500, ""classifier__min_child_weight"": 5, ""classifier__max_depth"": 2, ""classifier__learning_rate"": 0.03, ""classifier__colsample_bytree"": 1.0}"
+Logistic Regression,0.6614931439626843,0.01937405507766149,"{""classifier__C"": 1.0}"
